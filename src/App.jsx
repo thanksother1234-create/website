@@ -1,4 +1,5 @@
 import { NavLink, Route, Routes, useSearchParams } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import { profile, projectCategories, projects } from './data'
 
 function Layout({ children }) {
@@ -195,9 +196,12 @@ function ProjectsPage() {
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/projects" element={<ProjectsPage />} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/projects" element={<ProjectsPage />} />
+      </Routes>
+      <Analytics />
+    </>
   )
 }
